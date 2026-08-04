@@ -1,0 +1,84 @@
+{
+  "system": {
+    "n_atoms": 500,
+    "density": 0.5,
+    "box_length": 10.0,
+    "reduced_temperature": 0.7,
+    "note": "informational only; N, L, dt, cutoff, T_final are read from mdmeta.txt + ar_ic_lj.dump at load time"
+  },
+  "config": {
+    "T_final": 0.12,
+    "n_time_points": 241,
+    "ansatz_mode": "warp_ballistic",
+    "ansatz_warp_tau": 0.12,
+
+    "hidden_dim": 256,
+    "n_hidden_layers": 3,
+    "time_encoder_layers": 1,
+    "ic_encoder_layers": 1,
+
+    "n_epochs": 20000,
+    "optimizer_name": "adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "lr_eta_min": 1e-06,
+    "lr_late_restart_enable": false,
+
+    "cutoff_mode": "hard",
+    "force_shift": true,
+    "lj_float64": false,
+
+    "collocation_on_md_grid": true,
+    "collocation_include_endpoints": true,
+    "collocation_jitter_frac": 0.0,
+    "collocation_scramble": false,
+
+    "use_causal_training": true,
+    "causal_epsilon": 0.1,
+    "causal_epsilon_min": 0.005,
+    "causal_epsilon_max": 0.1,
+    "causal_anneal_enable": true,
+    "causal_tail_frac": 0.25,
+    "causal_tail_ratio_high": 1.5,
+    "causal_epsilon_decay": 0.92,
+    "causal_epsilon_growth": 1.01,
+
+    "normalize_newton_by_force": false,
+    "normalize_energy_by_scale": true,
+    "energy_conservation_scale": 0.1,
+    "normalize_power_by_scale": true,
+    "power_time_scale": 0.0,
+
+    "use_power_aug_lagrangian": true,
+    "power_al_lambda_init": 0.0,
+    "power_al_mu_init": 0.005,
+    "power_al_mu_growth": 1.03,
+    "power_al_mu_max": 100000.0,
+    "power_al_update_every": 400,
+    "power_al_warmup_epochs": 6000,
+    "power_al_warmup_weight": 0.02,
+    "power_al_violation_clip": 1.0,
+
+    "tail_loss_frac": 0.2,
+    "tail_start_frac": 0.65,
+    "tail_ramp_frac": 0.1,
+    "tail_energy_w": 0.05,
+    "tail_newton_w": 0.2,
+
+    "use_topk_timepoints": true,
+    "topk_frac": 0.2,
+    "topk_min_k": 16,
+    "topk_start_frac": 0.85,
+    "topk_mode": "time_atom",
+    "topk_after_causal": true
+  },
+  "trainer": {
+    "newton_ramp_epochs": 0,
+    "newton_max": 1.0,
+    "momentum_w": 0.02,
+    "energy_w": 0.02,
+    "power_w": 0.0,
+    "causal_energy_mix": 0.02,
+    "causal_power_mix": 0.01
+  }
+}
