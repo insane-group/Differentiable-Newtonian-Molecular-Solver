@@ -1,22 +1,21 @@
-# This CITATION.cff file was generated with cffinit.
-# Visit https://bit.ly/cffinit to generate yours today!
-
 cff-version: 1.2.0
-title: pytorch-lightning-template
-message: 'If you use this software, please cite it as below.'
+message: "If you use DiNaMo in your work, please cite this software."
+title: "DiNaMo: Differentiable Newtonian Molecular Solver"
 type: software
 authors:
-  - given-names: Vassilis
-    family-names: Sioros
-    email: v.sioros@iit.demokritos.gr
-    affiliation: NCSR “Demokritos”
-    orcid: 'https://orcid.org/0000-0002-6266-0755'
-repository-code: 'https://github.com/insane-group/pytorch-lightning-template'
-url: 'https://insane-group.github.io/pytorch-lightning-template/'
-abstract: Generic template to bootstrap your PyTorch project
+  - name: "INSANE Group"
+version: "1.0.0"
+repository-code: "https://github.com/insane-group/Differentiable-Newtonian-Molecular-Solver"
+url: "https://github.com/insane-group/Differentiable-Newtonian-Molecular-Solver"
+abstract: >-
+  DiNaMo is a trajectory-unsupervised physics-informed neural solver for
+  molecular dynamics. It predicts molecular trajectories from an initial
+  LAMMPS state while enforcing Newtonian and Lennard-Jones physics during
+  training.
 keywords:
-  - template
-  - pytorch
-  - hydra
-  - pytorch-lightning
+  - molecular dynamics
+  - physics-informed neural networks
+  - differentiable simulation
+  - Lennard-Jones
+  - PyTorch
 license: Apache-2.0
